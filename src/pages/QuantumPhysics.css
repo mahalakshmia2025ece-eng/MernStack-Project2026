@@ -1,0 +1,524 @@
+
+
+.quantum-page {
+  min-height: 100vh;
+  padding: 30px;
+  color: #f5f0ff;
+  background:
+    radial-gradient(circle at 85% 5%, rgba(112, 61, 190, 0.2), transparent 30%),
+    #090817;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.quantum-page * {
+  box-sizing: border-box;
+}
+
+
+.quantum-hero {
+  padding: 55px 40px;
+  border: 1px solid rgba(190, 160, 255, 0.2);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 85% 50%, rgba(126, 73, 220, 0.3), transparent 35%),
+    linear-gradient(115deg, #17102f, #302052, #100d25);
+}
+
+.quantum-eyebrow,
+.quantum-label {
+  color: #bd9bff;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.quantum-hero h1 {
+  max-width: 750px;
+  margin: 20px 0;
+  color: white;
+  font-size: clamp(32px, 5vw, 53px);
+  line-height: 1.2;
+}
+
+.quantum-hero h1 span {
+  color: #bb99ff;
+}
+
+.quantum-hero > p:not(.quantum-eyebrow) {
+  max-width: 650px;
+  color: #c8bddc;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.quantum-hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.quantum-hero-tags span {
+  padding: 10px 15px;
+  border: 1px solid rgba(183, 146, 255, 0.2);
+  border-radius: 20px;
+  background: rgba(119, 78, 180, 0.15);
+  color: #d9c9f5;
+  font-size: 12px;
+}
+
+
+.quantum-intro {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: 30px;
+  align-items: center;
+  margin: 45px 0;
+}
+
+.quantum-intro h2,
+.quantum-heading h2,
+.quantum-detail-section > h2,
+.quantum-experiment h2,
+.quantum-space h2 {
+  margin: 12px 0;
+  color: white;
+  font-size: clamp(25px, 3vw, 34px);
+}
+
+.quantum-intro > div:first-child > p:not(.quantum-label) {
+  color: #bdb3ce;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.quantum-intro-card {
+  padding: 28px;
+  border: 1px solid rgba(183, 146, 255, 0.2);
+  border-radius: 17px;
+  background: linear-gradient(145deg, #24163e, #110e22);
+  text-align: center;
+}
+
+.quantum-intro-card span {
+  font-size: 55px;
+}
+
+.quantum-intro-card h3 {
+  color: #e9dcff;
+}
+
+.quantum-intro-card p {
+  color: #bdb3ce;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+
+.quantum-topics-section {
+  margin-top: 50px;
+}
+
+.quantum-heading {
+  margin-bottom: 22px;
+}
+
+.quantum-heading > div > p:last-child {
+  color: #a99bbd;
+  font-size: 13px;
+}
+
+
+.quantum-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 600px;
+  margin-bottom: 22px;
+  padding: 13px 17px;
+  border: 1px solid rgba(183, 146, 255, 0.25);
+  border-radius: 12px;
+  background: #151126;
+}
+
+.quantum-search span {
+  font-size: 18px;
+}
+
+.quantum-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+  font-size: 13px;
+}
+
+.quantum-search input::placeholder {
+  color: #9286a7;
+}
+
+
+.quantum-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.quantum-filter {
+  padding: 10px 16px;
+  border: 1px solid rgba(183, 146, 255, 0.25);
+  border-radius: 22px;
+  background: #151126;
+  color: #c8bddc;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.quantum-filter:hover,
+.quantum-filter.active {
+  border-color: #a77aff;
+  background: #8051c9;
+  color: white;
+}
+
+
+.quantum-topic-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.quantum-topic-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 23px;
+  border: 1px solid rgba(183, 146, 255, 0.17);
+  border-radius: 16px;
+  background: linear-gradient(145deg, #17112b, #100d20);
+  color: white;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.quantum-topic-card:hover,
+.quantum-topic-card.selected {
+  border-color: #9e75e7;
+  background: linear-gradient(145deg, #281942, #151026);
+  transform: translateY(-4px);
+}
+
+.quantum-topic-symbol {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 16px;
+  border-radius: 13px;
+  background: rgba(139, 96, 207, 0.2);
+  font-size: 26px;
+}
+
+.quantum-topic-category {
+  color: #b18aff;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.quantum-topic-card h3 {
+  margin: 12px 0;
+  font-size: 19px;
+}
+
+.quantum-topic-card p {
+  color: #bdb3ce;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.quantum-learn {
+  margin-top: 10px;
+  color: #c6a8ff;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+
+.quantum-empty {
+  padding: 45px 20px;
+  border: 1px solid rgba(183, 146, 255, 0.2);
+  border-radius: 16px;
+  background: #151126;
+  text-align: center;
+}
+
+.quantum-empty span {
+  font-size: 40px;
+}
+
+.quantum-empty h3 {
+  color: white;
+}
+
+.quantum-empty p {
+  color: #bdb3ce;
+  font-size: 13px;
+}
+
+
+.quantum-detail-section {
+  margin-top: 55px;
+}
+
+.quantum-detail-card {
+  margin-top: 25px;
+  padding: 30px;
+  border: 1px solid rgba(183, 146, 255, 0.2);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #19122e, #100d20);
+  animation: quantumFade 0.4s ease;
+}
+
+@keyframes quantumFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.quantum-detail-top {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 23px;
+  border-bottom: 1px solid rgba(183, 146, 255, 0.2);
+}
+
+.quantum-detail-top > span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 75px;
+  height: 75px;
+  flex-shrink: 0;
+  border-radius: 17px;
+  background: rgba(139, 96, 207, 0.2);
+  font-size: 37px;
+}
+
+.quantum-detail-top p {
+  margin: 0 0 8px;
+  color: #b18aff;
+  font-size: 11px;
+}
+
+.quantum-detail-top h3 {
+  margin: 0;
+  color: white;
+  font-size: 24px;
+}
+
+.quantum-detail-content h4 {
+  margin: 25px 0 10px;
+  color: #c6a8ff;
+  font-size: 15px;
+}
+
+.quantum-detail-content p {
+  color: #c2b8d3;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+
+.quantum-formula {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 17px 25px;
+  border: 1px solid rgba(183, 146, 255, 0.3);
+  border-radius: 12px;
+  background: #0b0918;
+  color: #d8c1ff;
+  font-family: Georgia, serif;
+  font-size: 22px;
+}
+
+
+.quantum-applications {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.quantum-applications span {
+  padding: 11px 15px;
+  border: 1px solid rgba(183, 146, 255, 0.2);
+  border-radius: 9px;
+  background: rgba(119, 78, 180, 0.12);
+  color: #d9c9f5;
+  font-size: 12px;
+}
+
+
+.quantum-experiment {
+  margin-top: 55px;
+  padding: 35px;
+  border: 1px solid rgba(183, 146, 255, 0.2);
+  border-radius: 18px;
+  background: linear-gradient(120deg, #211538, #100d20);
+}
+
+.quantum-experiment > p:not(.quantum-label) {
+  max-width: 850px;
+  color: #c2b8d3;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.quantum-experiment-points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 28px;
+}
+
+.quantum-experiment-points div {
+  padding: 20px;
+  border: 1px solid rgba(183, 146, 255, 0.15);
+  border-radius: 12px;
+  background: rgba(119, 78, 180, 0.12);
+}
+
+.quantum-experiment-points span {
+  color: #b18aff;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.quantum-experiment-points h3 {
+  color: white;
+  font-size: 16px;
+}
+
+.quantum-experiment-points p {
+  color: #bdb3ce;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+
+.quantum-space {
+  margin-top: 55px;
+}
+
+.quantum-space > div:first-child > p:last-child {
+  max-width: 750px;
+  color: #bdb3ce;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.quantum-space-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 25px;
+}
+
+.quantum-space-grid div {
+  padding: 23px;
+  border: 1px solid rgba(183, 146, 255, 0.17);
+  border-radius: 14px;
+  background: #151126;
+}
+
+.quantum-space-grid span {
+  font-size: 30px;
+}
+
+.quantum-space-grid h3 {
+  color: white;
+  font-size: 17px;
+}
+
+.quantum-space-grid p {
+  color: #bdb3ce;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+
+.quantum-footer {
+  margin-top: 45px;
+  padding: 20px 0;
+  color: #b18aff;
+  font-size: 13px;
+  text-align: center;
+}
+
+
+@media (max-width: 800px) {
+  .quantum-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .quantum-topic-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quantum-experiment-points {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .quantum-page {
+    padding: 15px;
+  }
+
+  .quantum-hero {
+    padding: 35px 22px;
+  }
+
+  .quantum-detail-card,
+  .quantum-experiment {
+    padding: 20px;
+  }
+
+  .quantum-detail-top {
+    align-items: flex-start;
+  }
+
+  .quantum-detail-top > span {
+    width: 55px;
+    height: 55px;
+    font-size: 27px;
+  }
+
+  .quantum-detail-top h3 {
+    font-size: 19px;
+  }
+
+  .quantum-space-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quantum-formula {
+    max-width: 100%;
+    font-size: 18px;
+    overflow-wrap: anywhere;
+  }
+}

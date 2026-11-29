@@ -31,11 +31,7 @@ const Navbar = () => {
           <NavLink to="/dashboard/contact">📡 Contact</NavLink>
         </li>
 
-        <li>
-          <NavLink to="/dashboard/service">🛎️ Service</NavLink>
-        </li>
-
-      </ul>
+     </ul>
 
       <NavLink to="/" className="login-btn">
         🔐 Login

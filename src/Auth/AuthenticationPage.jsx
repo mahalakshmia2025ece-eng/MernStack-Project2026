@@ -51,7 +51,7 @@ const AuthenticationPage = () => {
 
           {!isLogin && (
             <>
-              <label>Name :</label>
+              <label>Name : </label>
               <input
                 type="text"
                 placeholder="Enter Your Name"
@@ -63,7 +63,7 @@ const AuthenticationPage = () => {
             </>
           )}
 
-          <label>Email :</label>
+          <label>Email : </label>
           <input
             type="email"
             placeholder="Enter Your Email"
@@ -74,7 +74,7 @@ const AuthenticationPage = () => {
 
           <br /><br />
 
-          <label>Password :</label>
+          <label>Password : </label>
           <input
             type="password"
             placeholder="Enter Your Password"
