@@ -7,7 +7,7 @@ const Profile = () => {
   const navigate = useNavigate()
 
   const savedUser = JSON.parse(
-    localStorage.getItem('cosmoverseUser') || '{}'
+    localStorage.getItem('user') || '{}'
   )
 
   const [user, setUser] = useState({
@@ -28,8 +28,11 @@ const Profile = () => {
     setUser(editedUser)
 
     localStorage.setItem(
-      'cosmoverseUser',
-      JSON.stringify(editedUser)
+      'user',
+      JSON.stringify({
+        ...savedUser,
+        ...editedUser
+      })
     )
 
     setIsEditing(false)
@@ -41,12 +44,13 @@ const Profile = () => {
   }
 
   const handleLogout = () => {
-    localStorage.removeItem('cosmoverseUser')
+    localStorage.removeItem('token')
+    localStorage.removeItem('user')
     navigate('/')
   }
 
   const handleChangePassword = () => {
-    alert('Password changing will be available after backend authentication is connected.')
+    alert('Password changing will be available soon.')
   }
 
   const initials = user.name
@@ -60,7 +64,6 @@ const Profile = () => {
   return (
     <div className="profile-page">
 
-      {/* HERO */}
       <div className="profile-hero">
         <p className="profile-eyebrow">COSMOVERSE ACCOUNT</p>
         <h1>My Profile</h1>
@@ -69,7 +72,6 @@ const Profile = () => {
         </p>
       </div>
 
-      
       <div className="profile-card">
 
         <div className="profile-top">
@@ -80,13 +82,14 @@ const Profile = () => {
           <div className="profile-heading">
             <h2>{user.name}</h2>
             <p>{user.email}</p>
-            <span className="profile-role">CosmoVerse Explorer</span>
+            <span className="profile-role">
+              CosmoVerse Explorer
+            </span>
           </div>
         </div>
 
         <div className="profile-divider"></div>
 
-        
         <section className="profile-section">
 
           <div className="profile-section-heading">
@@ -186,7 +189,6 @@ const Profile = () => {
 
         <div className="profile-divider"></div>
 
-        
         <section className="profile-section">
 
           <div className="profile-section-heading">

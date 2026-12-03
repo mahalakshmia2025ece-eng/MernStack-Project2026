@@ -1,7 +1,7 @@
 import React from 'react'
 import './Sidebar.css'
 import { NavLink } from 'react-router-dom'
-import { Database } from 'lucide-react'
+
 const Sidebar = () => {
   return (
     <div className="sidebar">
@@ -17,8 +17,8 @@ const Sidebar = () => {
         <li><NavLink to="/dashboard/space-missions">👨‍🚀 Space Missions</NavLink></li>
         <li><NavLink to="/dashboard/physics-library">📚 Physics Library</NavLink></li>
         <li><NavLink to="/dashboard/latest-discoveries">🧑‍💻 Latest Discoveries</NavLink></li>
-        <li><NavLink to="/dashboard/discovery-api">🧑‍💻Discovery API</NavLink></li>
-        
+        <li><NavLink to="/dashboard/personal-journal">📝Personal Space Journal</NavLink></li>
+        <li><NavLink to="/dashboard/research-projects">🔭Research Projects</NavLink></li>
 
       </ul>
 

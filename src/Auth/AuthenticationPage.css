@@ -1,4 +1,3 @@
-
 * {
     margin: 0;
     padding: 0;
@@ -11,11 +10,13 @@
     justify-content: center;
     align-items: center;
     background-color: burlywood;
+    padding: 20px;
 }
 
 .auth-box {
     background-color: chocolate;
     width: 450px;
+    max-width: 100%;
     padding: 30px;
     border: 3px solid brown;
     border-radius: 15px;
@@ -33,28 +34,44 @@
 }
 
 .auth-box label {
+    display: block;
     color: white;
     font-size: 18px;
+    margin-bottom: 8px;
+    text-align: left;
 }
 
 .auth-box input {
+    width: 100%;
     padding: 10px;
     border-radius: 5px;
     border: 1px solid brown;
+    outline: none;
+    font-size: 15px;
 }
 
-.auth-box button {
+.auth-box input:focus {
+    border: 2px solid white;
+}
+
+.auth-box form > button {
     background-color: brown;
     color: white;
     padding: 10px 25px;
     border: none;
     border-radius: 10px;
     cursor: pointer;
+    font-size: 16px;
 }
 
 .auth-box button:hover {
     background-color: burlywood;
     color: black;
+}
+
+.auth-box button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 .auth-box p {

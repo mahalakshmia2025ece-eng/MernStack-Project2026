@@ -19,7 +19,8 @@ import SpaceMissions from './pages/SpaceMissions'
 import PhysicsLibrary from './pages/PhysicsLibrary'
 import LatestDiscoveries from './pages/LatestDiscoveries'
 import QuantumPhysics from './pages/QuantumPhysics'
-import DiscoveryApi from './pages/DiscoveryApi'
+import PersonalSpaceJournal from './pages/PersonalSpaceJournal'
+import ResearchProject from './pages/ResearchProject'
 import './App.css'
 
 const App = () => {
@@ -44,7 +45,8 @@ const App = () => {
         <Route path="space-missions" element={<SpaceMissions />} />
         <Route path="physics-library" element={<PhysicsLibrary />} />
         <Route path="latest-discoveries" element={<LatestDiscoveries />} />
-        <Route path="discovery-api" element={<DiscoveryApi />} />
+        <Route path="personal-journal" element={<PersonalSpaceJournal />} />
+        <Route path="research-projects" element={<ResearchProject />} />
 
         <Route path="quantum-physics" element={<QuantumPhysics />} />
 
