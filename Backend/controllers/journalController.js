@@ -1,14 +1,18 @@
+
 const Journal = require('../models/Journal');
 
 exports.getJournals = async (req, res) => {
     try {
         const journals = await Journal.find({
             user: req.user.id
-        });
+        }).sort({ createdAt: -1 });
 
         res.status(200).json(journals);
+
     } catch (error) {
-        res.status(500).json({ message: error.message });
+        res.status(500).json({
+            message: error.message
+        });
     }
 };
 
@@ -24,9 +28,21 @@ exports.createJournal = async (req, res) => {
             user: req.user.id
         });
 
+        const io = req.app.get('io');
+        const room = `user:${String(req.user.id)}`;
+
+        io.to(room).emit('journal:changed', {
+            action: 'created'
+        });
+
+        console.log('Journal Created - Event Sent To:', room);
+
         res.status(201).json(journal);
+
     } catch (error) {
-        res.status(500).json({ message: error.message });
+        res.status(500).json({
+            message: error.message
+        });
     }
 };
 
@@ -59,9 +75,21 @@ exports.updateJournal = async (req, res) => {
             });
         }
 
+        const io = req.app.get('io');
+        const room = `user:${String(req.user.id)}`;
+
+        io.to(room).emit('journal:changed', {
+            action: 'updated'
+        });
+
+        console.log('Journal Updated - Event Sent To:', room);
+
         res.status(200).json(journal);
+
     } catch (error) {
-        res.status(500).json({ message: error.message });
+        res.status(500).json({
+            message: error.message
+        });
     }
 };
 
@@ -78,10 +106,22 @@ exports.deleteJournal = async (req, res) => {
             });
         }
 
+        const io = req.app.get('io');
+        const room = `user:${String(req.user.id)}`;
+
+        io.to(room).emit('journal:changed', {
+            action: 'deleted'
+        });
+
+        console.log('Journal Deleted - Event Sent To:', room);
+
         res.status(200).json({
             message: 'Journal deleted successfully'
         });
+
     } catch (error) {
-        res.status(500).json({ message: error.message });
+        res.status(500).json({
+            message: error.message
+        });
     }
 };

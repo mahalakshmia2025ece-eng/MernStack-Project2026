@@ -1,3 +1,4 @@
+
 const User = require('../models/User');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
@@ -10,7 +11,6 @@ exports.userLogin = async (req, res, next) => {
 
         if (!userData) {
             return res.status(404).json({
-                success: false,
                 message: "User Not Found"
             });
         }
@@ -18,30 +18,32 @@ exports.userLogin = async (req, res, next) => {
         const isMatch = await bcrypt.compare(password, userData.password);
 
         if (!isMatch) {
-            return res.status(401).json({
-                success: false,
+            return res.status(400).json({
                 message: "Incorrect Password"
             });
         }
 
         const token = jwt.sign(
-            { id: userData._id },
+            {
+                id: userData._id,
+                role: userData.role
+            },
             process.env.JWT_SECRET,
             { expiresIn: '1d' }
         );
 
         res.status(200).json({
-            success: true,
             message: "Login Successful",
             token,
             user: {
                 id: userData._id,
                 name: userData.name,
-                email: userData.email
+                email: userData.email,
+                role: userData.role
             }
         });
-    }
-    catch (err) {
+
+    } catch (err) {
         next(err);
     }
 };
@@ -50,11 +52,10 @@ exports.userSignup = async (req, res, next) => {
     try {
         const { name, email, password } = req.body;
 
-        const user = await User.findOne({ email });
+        const existingUser = await User.findOne({ email });
 
-        if (user) {
+        if (existingUser) {
             return res.status(409).json({
-                success: false,
                 message: "User Already Exists"
             });
         }
@@ -67,47 +68,35 @@ exports.userSignup = async (req, res, next) => {
             password: hashedPassword
         });
 
-        const token = jwt.sign(
-            { id: newUser._id },
-            process.env.JWT_SECRET,
-            { expiresIn: '1d' }
-        );
-
         res.status(201).json({
-            success: true,
             message: "User Created Successfully",
-            token,
             user: {
                 id: newUser._id,
                 name: newUser.name,
                 email: newUser.email
             }
         });
-    }
-    catch (err) {
+
+    } catch (err) {
         next(err);
     }
 };
 
 exports.deleteAccountById = async (req, res, next) => {
     try {
-        const { id } = req.params;
-
-        const user = await User.findByIdAndDelete(id);
+        const user = await User.findByIdAndDelete(req.params.id);
 
         if (!user) {
             return res.status(404).json({
-                success: false,
-                message: 'User not found'
+                message: "User Not Found"
             });
         }
 
         res.status(200).json({
-            success: true,
-            message: 'User account deleted successfully'
+            message: "Account Deleted Successfully"
         });
-    }
-    catch (error) {
-        next(error);
+
+    } catch (err) {
+        next(err);
     }
 };
