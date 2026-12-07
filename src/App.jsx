@@ -21,6 +21,7 @@ import LatestDiscoveries from './pages/LatestDiscoveries'
 import QuantumPhysics from './pages/QuantumPhysics'
 import PersonalSpaceJournal from './pages/PersonalSpaceJournal'
 import ResearchProject from './pages/ResearchProject'
+import PlanetAI from './components/PlanetAI';
 import './App.css'
 
 const App = () => {
@@ -47,7 +48,7 @@ const App = () => {
         <Route path="latest-discoveries" element={<LatestDiscoveries />} />
         <Route path="personal-journal" element={<PersonalSpaceJournal />} />
         <Route path="research-projects" element={<ResearchProject />} />
-
+        <Route path="planetai" element={<PlanetAI />} />
         <Route path="quantum-physics" element={<QuantumPhysics />} />
 
       </Route>

@@ -19,6 +19,7 @@ const Sidebar = () => {
         <li><NavLink to="/dashboard/latest-discoveries">🧑‍💻 Latest Discoveries</NavLink></li>
         <li><NavLink to="/dashboard/personal-journal">📝Personal Space Journal</NavLink></li>
         <li><NavLink to="/dashboard/research-projects">🔭Research Projects</NavLink></li>
+        <li><NavLink to="/dashboard/planetai">🔭Planet AI</NavLink></li>
 
       </ul>
 
